@@ -18,20 +18,22 @@
       <div v-else>
         <div class="welcome-header">
           <h1 class="app-title">💰 Gold Price Calculator</h1>
-          <p class="welcome-text">Please login or create an account to use the calculator</p>
+          <p class="welcome-text">
+            Please login or create an account to use the calculator
+          </p>
         </div>
 
         <div class="auth-section">
           <div class="auth-toggle">
-            <button 
-              @click="isCreateAccount = false" 
+            <button
+              @click="isCreateAccount = false"
               :class="{ active: !isCreateAccount }"
               class="toggle-btn"
             >
               Login
             </button>
-            <button 
-              @click="isCreateAccount = true" 
+            <button
+              @click="isCreateAccount = true"
               :class="{ active: isCreateAccount }"
               class="toggle-btn"
             >
@@ -40,8 +42,16 @@
           </div>
 
           <transition name="fade" mode="out-in">
-            <CreateAccount v-if="isCreateAccount" @toggle-form="toggleForm" @account-created="handleAccountCreated" />
-            <Login v-else @toggle-form="toggleForm" @login-success="handleLoginSuccess" />
+            <CreateAccount
+              v-if="isCreateAccount"
+              @toggle-form="toggleForm"
+              @account-created="handleAccountCreated"
+            />
+            <Login
+              v-else
+              @toggle-form="toggleForm"
+              @login-success="handleLoginSuccess"
+            />
           </transition>
         </div>
       </div>
@@ -50,9 +60,9 @@
 </template>
 
 <script>
-import CreateAccount from './components/Register/CreateAccount.vue';
-import Login from './components/Register/Login.vue';
-import GoldPriceCalculator from './components/Cal_Components/GoldPriceCalculator.vue';
+import CreateAccount from "./components/Register/CreateAccount.vue";
+import Login from "./components/Register/Login.vue";
+import GoldPriceCalculator from "./components/Cal_Components/GoldPriceCalculator.vue";
 
 export default {
   components: {
@@ -74,7 +84,7 @@ export default {
     handleLoginSuccess(userData) {
       this.currentUser = {
         name: userData.name || userData.username,
-        username: userData.username
+        username: userData.username,
       };
       this.isLoggedIn = true;
       console.log("User logged in!", this.currentUser);
@@ -82,7 +92,7 @@ export default {
     handleAccountCreated(userData) {
       this.currentUser = {
         name: userData.name,
-        username: userData.username
+        username: userData.username,
       };
       this.isCreateAccount = false;
     },
@@ -92,8 +102,8 @@ export default {
         this.currentUser = null;
         console.log("User logged out!");
       }
-    }
-  }
+    },
+  },
 };
 </script>
 
@@ -106,6 +116,7 @@ export default {
   min-height: 100vh;
   padding: 1rem;
   display: flex;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
   justify-content: center;
   align-items: center;
 }
@@ -223,11 +234,13 @@ export default {
 }
 
 /* Transitions */
-.fade-enter-active, .fade-leave-active {
+.fade-enter-active,
+.fade-leave-active {
   transition: opacity 0.3s ease;
 }
 
-.fade-enter-from, .fade-leave-to {
+.fade-enter-from,
+.fade-leave-to {
   opacity: 0;
 }
 
@@ -240,13 +253,13 @@ export default {
   .welcome-text {
     font-size: 0.9rem;
   }
-  
+
   .header {
     justify-content: center;
     text-align: center;
     padding: 1rem;
   }
-  
+
   .logout-btn {
     width: 100%;
     justify-content: center;
@@ -257,7 +270,7 @@ export default {
   .app-container {
     padding: 0.5rem;
   }
-  
+
   .app-title {
     font-size: 1.3rem;
   }
@@ -265,7 +278,7 @@ export default {
   .welcome-text {
     font-size: 0.85rem;
   }
-  
+
   .auth-section {
     padding: 1rem;
   }
